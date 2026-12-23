@@ -1313,8 +1313,6 @@
   </div>
   <audio id="music" loop preload="none"></audio>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <p class="visually-hidden" id="firework-name-status" role="status" aria-live="polite"></p>
-
   <script>
     const treeCanvas = document.querySelector("#treeCanvas");
     const treeContext = treeCanvas.getContext("2d");
@@ -1342,7 +1340,6 @@
     const nameForm = document.querySelector("#name-form");
     const nameInput = document.querySelector("#visitor-name");
     const nameError = document.querySelector("#name-error");
-    const fireworkNameStatus = document.querySelector("#firework-name-status");
     const giftOrderNote = document.querySelector(".gift-order-note");
     const music = document.querySelector("#music");
     const musicButton = document.querySelector("#music-button");
@@ -1393,9 +1390,6 @@
     let typedCharacters = [];
     let experienceStarted = false;
     let enteredName = "";
-    const fireworksNames = ["Mai", "Tú", "Như", "Na", "Thanh", "Trang", "Nghi", "Trúc"];
-    let nextFireworkNameIndex = 0;
-    let fireworkNameBursts = [];
     function renderPersonalizedInvitation(name) {
       const titleLines = invitation.querySelectorAll(".title-line");
       titleLines[0].textContent = "Chúc Mừng";
@@ -2549,19 +2543,6 @@
             ["#ffad57", "#fff0bc"]
           ];
       const palette = palettes[Math.floor(Math.random() * palettes.length)];
-      if (rocket.isSuper && nextFireworkNameIndex < fireworksNames.length) {
-        const name = fireworksNames[nextFireworkNameIndex];
-        nextFireworkNameIndex++;
-        fireworkNameBursts.push({
-          text: name,
-          x: rocket.x,
-          y: rocket.y - 20,
-          born: now,
-          life: 2200,
-          color: palette[1]
-        });
-        fireworkNameStatus.textContent = `Pháo hoa gửi lời chúc đến ${name}!`;
-      }
       const burstType = ["peony", "ring", "willow"][Math.floor(Math.random() * 3)];
       const amount = rocket.isSuper
         ? 230 + Math.floor(Math.random() * 71)
@@ -2644,12 +2625,11 @@
         superFireworksLaunchUntil = 0;
         superFireworksDisplayUntil = 0;
         nextSuperFireworkAt = 0;
-        fireworkNameBursts = [];
         lastAutoFirework = now;
         document.body.classList.remove("super-fireworks-mode");
         if (shouldReopenSignalPanel) {
           showSignalPanel();
-          signalEnergyStatus.textContent = "Pháo hoa đã gọi tên cả nhóm! Đóng hộp để mở Hộp quà số 2 nhé.";
+          signalEnergyStatus.textContent = "Đại tiệc pháo hoa đã kết thúc! Đóng hộp để mở Hộp quà số 2 nhé.";
         }
       }
 
@@ -2753,28 +2733,6 @@
         spark.y += spark.vy * delta;
         spark.vy += spark.gravity * delta;
         spark.vx *= Math.pow(spark.drag, delta);
-      });
-      fireworkNameBursts = fireworkNameBursts.filter((burst) => now - burst.born < burst.life);
-      fireworkNameBursts.forEach((burst) => {
-        const progress = (now - burst.born) / burst.life;
-        const fontSize = Math.max(17, Math.min(28, width * .055));
-        const rise = progress * 32;
-        fireworksContext.save();
-        fireworksContext.font = `700 ${fontSize}px "Segoe UI", Arial, sans-serif`;
-        fireworksContext.textAlign = "center";
-        fireworksContext.textBaseline = "middle";
-        const textWidth = fireworksContext.measureText(burst.text).width;
-        const x = Math.max(textWidth / 2 + 12, Math.min(width - textWidth / 2 - 12, burst.x));
-        fireworksContext.globalAlpha = Math.min(1, (1 - progress) * 2.2);
-        fireworksContext.lineJoin = "round";
-        fireworksContext.lineWidth = Math.max(4, fontSize * .2);
-        fireworksContext.strokeStyle = "rgba(5, 13, 28, .94)";
-        fireworksContext.shadowColor = burst.color;
-        fireworksContext.shadowBlur = 20;
-        fireworksContext.strokeText(burst.text, x, burst.y - rise);
-        fireworksContext.fillStyle = "#fff8de";
-        fireworksContext.fillText(burst.text, x, burst.y - rise);
-        fireworksContext.restore();
       });
       fireworksContext.globalAlpha = 1;
       fireworksContext.shadowBlur = 0;
@@ -2981,16 +2939,13 @@
 
     function startSuperFireworks() {
       const now = performance.now();
-      nextFireworkNameIndex = 0;
-      fireworkNameBursts = [];
-      fireworkNameStatus.textContent = "Pháo hoa sắp lần lượt gọi tên Mai, Tú, Như, Na, Thanh, Trang, Nghi và Trúc.";
       signalPanelReturnAfterFireworks = !signalPanel.hidden;
       if (signalPanelReturnAfterFireworks) closeSignalPanel(false);
       superFireworksLaunchUntil = now + superFireworksLaunchDurationMs;
       superFireworksDisplayUntil = now + superFireworksDisplayDurationMs;
       nextSuperFireworkAt = now;
       lastAutoFirework = now;
-      signalEnergyStatus.textContent = "Đầy 100%! Pháo hoa đang lần lượt gọi tên mọi người!";
+      signalEnergyStatus.textContent = "Đầy 100%! Đại tiệc pháo hoa đang rực sáng!";
       document.body.classList.add("super-fireworks-mode");
     }
 
