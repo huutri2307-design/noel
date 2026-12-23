@@ -673,12 +673,9 @@
       transform: translateY(10px);
     }
 
-    .card-title .title-line,
-    .card-message .message-line {
+    .card-title .title-line {
       display: block;
     }
-
-    .card-message .message-line { text-wrap: balance; }
 
     .card-kicker,
     .card-title .title-line,
@@ -768,6 +765,7 @@
       font-family: "Segoe UI", Arial, sans-serif;
       font-size: clamp(.88rem, 2.6vw, 1rem);
       line-height: 1.5;
+      text-wrap: pretty;
     }
 
     .signature {
@@ -1204,9 +1202,10 @@
         <span class="title-line">Giáng Sinh!</span>
       </h1>
       <p class="card-message">
-        <span class="message-line">Mong Giáng Sinh mang đến bình yên,</span>
-        <span class="message-line">ôm bạn bằng thật nhiều dịu dàng,</span>
-        <span class="message-line">và nhắc bạn luôn được yêu thương.</span>
+        <span class="message-line">Giáng sinh năm nay không cần ông già Noel tặng quà nữa, vì có em bên cạnh nói chuyện mỗi ngày đã là món quà tuyệt vời nhất rồi.</span>
+        <span class="message-line">Cảm ơn vì thời gian qua đã luôn xuất hiện đúng lúc và làm cho những ngày bình thường trở nên thú vị hơn hẳn.</span>
+        <span class="message-line">Chúc em một mùa Giáng sinh thật ấm áp, luôn vui vẻ và... biết đâu năm sau chúng ta lại có cơ hội đón lễ cùng nhau theo một cách đặc biệt hơn.</span>
+        <span class="message-line">Merry Christmas!</span>
       </p>
       <p class="signature"><span class="typewriter-line">Gửi bạn thật nhiều thương mến ✨</span></p>
     </div>
@@ -1398,9 +1397,10 @@
       titleLines[1].textContent = `${name}!`;
       invitation.querySelector(".card-title").setAttribute("aria-label", `Chúc mừng ${name}!`);
       const messageLines = invitation.querySelectorAll(".message-line");
-      messageLines[0].textContent = "Mong Giáng Sinh mang đến bình yên,";
-      messageLines[1].textContent = "ôm bạn bằng thật nhiều dịu dàng,";
-      messageLines[2].textContent = personalWish || "và nhắc bạn luôn được yêu thương.";
+      messageLines[0].textContent = "Giáng sinh năm nay không cần ông già Noel tặng quà nữa, vì có em bên cạnh nói chuyện mỗi ngày đã là món quà tuyệt vời nhất rồi.";
+      messageLines[1].textContent = "Cảm ơn vì thời gian qua đã luôn xuất hiện đúng lúc và làm cho những ngày bình thường trở nên thú vị hơn hẳn.";
+      messageLines[2].textContent = "Chúc em một mùa Giáng sinh thật ấm áp, luôn vui vẻ và... biết đâu năm sau chúng ta lại có cơ hội đón lễ cùng nhau theo một cách đặc biệt hơn.";
+      messageLines[3].textContent = personalWish || "Merry Christmas!";
       invitation.querySelector(".signature .typewriter-line").textContent = `Gửi ${name} thật nhiều thương mến ✨`;
       typewriterTargets.forEach((target) => {
         const characters = Array.from(target.textContent);
