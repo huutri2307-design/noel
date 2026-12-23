@@ -1196,17 +1196,17 @@
         </svg>
         <img id="portrait" data-src="" alt="Ảnh trang trí cho thiệp" hidden>
       </div>
-      <p class="card-kicker">Một mùa đông thật ấm áp</p>
+      <p class="card-kicker">Một lời nhắn gửi đến người đặc biệt</p>
       <h1 class="card-title" aria-label="Chúc Mừng Giáng Sinh!">
         <span class="title-line">Chúc Mừng</span>
         <span class="title-line">Giáng Sinh!</span>
       </h1>
       <p class="card-message">
-        <span class="message-line">Chúc em một mùa Giáng Sinh an lành,</span>
-        <span class="message-line">tràn ngập niềm vui và thật nhiều</span>
-        <span class="message-line">khoảnh khắc ấm áp bên những người thân yêu.</span>
+        <span class="message-line">Mong mùa Giáng Sinh mang đến thật nhiều bình yên,</span>
+        <span class="message-line">ôm bạn bằng những điều dịu dàng và ấm áp,</span>
+        <span class="message-line">và nhắc bạn rằng luôn có người quý mến bạn.</span>
       </p>
-      <p class="signature"><span class="typewriter-line">Thân mến ✨</span></p>
+      <p class="signature"><span class="typewriter-line">Gửi bạn thật nhiều thương mến ✨</span></p>
     </div>
     <div class="card-cover" aria-hidden="true">
       <svg class="cover-illustration" viewBox="0 0 300 360" role="presentation">
@@ -1396,10 +1396,10 @@
       titleLines[1].textContent = `${name}!`;
       invitation.querySelector(".card-title").setAttribute("aria-label", `Chúc mừng ${name}!`);
       const messageLines = invitation.querySelectorAll(".message-line");
-      messageLines[0].textContent = `Chúc ${name} một mùa Giáng Sinh an lành,`;
-      messageLines[1].textContent = "mong niềm vui luôn ở bên bạn,";
-      messageLines[2].textContent = personalWish || "và mọi điều ước đều thành hiện thực!";
-      invitation.querySelector(".signature .typewriter-line").textContent = `Dành riêng cho ${name} ✨`;
+      messageLines[0].textContent = "Mong mùa Giáng Sinh mang đến thật nhiều bình yên,";
+      messageLines[1].textContent = "ôm bạn bằng những điều dịu dàng và ấm áp,";
+      messageLines[2].textContent = personalWish || "và nhắc bạn rằng luôn có người quý mến bạn.";
+      invitation.querySelector(".signature .typewriter-line").textContent = `Gửi ${name} thật nhiều thương mến ✨`;
       typewriterTargets.forEach((target) => {
         const characters = Array.from(target.textContent);
         target.replaceChildren(...characters.map((character) => {
