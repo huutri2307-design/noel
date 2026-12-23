@@ -678,6 +678,8 @@
       display: block;
     }
 
+    .card-message .message-line { text-wrap: balance; }
+
     .card-kicker,
     .card-title .title-line,
     .card-message .message-line,
@@ -1202,9 +1204,9 @@
         <span class="title-line">Giáng Sinh!</span>
       </h1>
       <p class="card-message">
-        <span class="message-line">Mong mùa Giáng Sinh mang đến thật nhiều bình yên,</span>
-        <span class="message-line">ôm bạn bằng những điều dịu dàng và ấm áp,</span>
-        <span class="message-line">và nhắc bạn rằng luôn có người quý mến bạn.</span>
+        <span class="message-line">Mong Giáng Sinh mang đến bình yên,</span>
+        <span class="message-line">ôm bạn bằng thật nhiều dịu dàng,</span>
+        <span class="message-line">và nhắc bạn luôn được yêu thương.</span>
       </p>
       <p class="signature"><span class="typewriter-line">Gửi bạn thật nhiều thương mến ✨</span></p>
     </div>
@@ -1353,8 +1355,8 @@
     const treeHoldDuration = 12000;
     const treeRevealFireworkIntervalMs = 1600;
     const promptDelayAfterCardMs = 1200;
-    const superFireworksLaunchDurationMs = 9000;
     const superFireworksDisplayDurationMs = 12000;
+    const superFireworksLaunchDurationMs = superFireworksDisplayDurationMs;
     const superFireworkIntervalMs = 900;
     const invitationParams = new URLSearchParams(window.location.search);
     const inviteeName = (invitationParams.get("to") || "").trim().slice(0, 28);
@@ -1396,9 +1398,9 @@
       titleLines[1].textContent = `${name}!`;
       invitation.querySelector(".card-title").setAttribute("aria-label", `Chúc mừng ${name}!`);
       const messageLines = invitation.querySelectorAll(".message-line");
-      messageLines[0].textContent = "Mong mùa Giáng Sinh mang đến thật nhiều bình yên,";
-      messageLines[1].textContent = "ôm bạn bằng những điều dịu dàng và ấm áp,";
-      messageLines[2].textContent = personalWish || "và nhắc bạn rằng luôn có người quý mến bạn.";
+      messageLines[0].textContent = "Mong Giáng Sinh mang đến bình yên,";
+      messageLines[1].textContent = "ôm bạn bằng thật nhiều dịu dàng,";
+      messageLines[2].textContent = personalWish || "và nhắc bạn luôn được yêu thương.";
       invitation.querySelector(".signature .typewriter-line").textContent = `Gửi ${name} thật nhiều thương mến ✨`;
       typewriterTargets.forEach((target) => {
         const characters = Array.from(target.textContent);
@@ -2634,7 +2636,9 @@
       }
 
       if (superFireworksLaunchUntil > now && now >= nextSuperFireworkAt) {
-        launchSuperFirework();
+        for (let index = 0; index < 4; index++) {
+          launchSuperFirework();
+        }
         nextSuperFireworkAt = now + superFireworkIntervalMs;
       }
 
